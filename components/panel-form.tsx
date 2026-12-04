@@ -406,18 +406,18 @@ export default function PanelForm() {
                   setSelectedPlan("")
                 }
               }}
-              className={`group relative rounded-xl border p-4 text-left transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 ${
+              className={`group relative flex items-center gap-3 rounded-xl border p-4 text-left transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 ${
                 serverType === "public"
                   ? "border-red-500 bg-gradient-to-br from-red-500/20 to-red-950/30 shadow-lg shadow-red-950/30"
                   : "border-dark-300 bg-dark-500 hover:border-red-500/60 hover:bg-dark-400"
               }`}
             >
-              <span className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border ${
+              <span className={`mb-0 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
                 serverType === "public" ? "border-red-500/40 bg-red-500/15 text-red-300" : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"
               }`}>
                 <Globe className="h-5 w-5" />
               </span>
-              <span className="flex items-center justify-between gap-2">
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="font-semibold text-white">Server 1</span>
                 {serverType === "public" && <Check className="h-4 w-4 text-red-400" />}
               </span>
@@ -436,18 +436,18 @@ export default function PanelForm() {
                   setSelectedPlan("")
                 }
               }}
-              className={`group relative rounded-xl border p-4 text-left transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 ${
+              className={`group relative flex items-center gap-3 rounded-xl border p-4 text-left transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 ${
                 serverType === "private"
                   ? "border-red-500 bg-gradient-to-br from-red-500/20 to-red-950/30 shadow-lg shadow-red-950/30"
                   : "border-dark-300 bg-dark-500 hover:border-red-500/60 hover:bg-dark-400"
               }`}
             >
-              <span className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border ${
+              <span className={`mb-0 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
                 serverType === "private" ? "border-red-500/40 bg-red-500/15 text-red-300" : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"
               }`}>
                 <Lock className="h-5 w-5" />
               </span>
-              <span className="flex items-center justify-between gap-2">
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="font-semibold text-white">Server 2</span>
                 {serverType === "private" && <Check className="h-4 w-4 text-red-400" />}
               </span>
