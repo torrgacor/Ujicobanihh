@@ -42,6 +42,12 @@ export default function PanelForm() {
   const [modalTitle, setModalTitle] = useState("")
   const [modalMessage, setModalMessage] = useState("")
   
+const SERVER_IMAGES = {
+  public: "https://files.catbox.moe/d9m6jh.jpg",
+  private: "https://files.catbox.moe/pns3d8.jpg",
+}
+  
+  
   // Voucher states
   const [appliedVoucher, setAppliedVoucher] = useState<{
     code: string
@@ -392,7 +398,7 @@ export default function PanelForm() {
         </div>
         <div className="space-y-3">
           <Label className="text-base font-medium flex items-center gap-2">
-            <Package className="w-4 h-4 text-red-500" />
+            <Globe className="w-4 h-4 text-red-500" />
             Pilih Server
           </Label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -417,7 +423,11 @@ export default function PanelForm() {
     ? "border-red-500/40 bg-red-500/15 text-red-300"
     : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"
 }`}>
-  <Globe className="h-5 w-5" />
+<img
+  src={SERVER_IMAGES.public}
+  alt="Server 1"
+  className="h-12 w-12 shrink-0 rounded-lg object-cover"
+/>
 </span>
 <span className="flex min-w-0 flex-1 flex-col gap-1">
   <span className="flex items-center justify-between gap-2">
@@ -450,19 +460,31 @@ export default function PanelForm() {
                   ? "border-red-500 bg-gradient-to-br from-red-500/20 to-red-950/30 shadow-lg shadow-red-950/30"
                   : "border-dark-300 bg-dark-500 hover:border-red-500/60 hover:bg-dark-400"
               }`}
-            >
-              <span className={`mb-0 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
-                serverType === "private" ? "border-red-500/40 bg-red-500/15 text-red-300" : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"
-              }`}>
-                <Lock className="h-5 w-5" />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="font-semibold text-white">Server 2</span>
-                {serverType === "private" && <Check className="h-4 w-4 text-red-400" />}
-              </span>
-              <span className="mt-1 block text-xs leading-relaxed text-gray-400">
-                Pengguna lebih sedikit untuk performa yang lebih stabil dan cepat.
-              </span>
+            >     
+<span className={`mb-0 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
+  serverType === "private"
+    ? "border-red-500/40 bg-red-500/15 text-red-300"
+    : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"
+}`}>
+<img
+  src={SERVER_IMAGES.private}
+  alt="Server 2"
+  className="h-12 w-12 shrink-0 rounded-lg object-cover"
+/>
+</span>
+<span className="flex min-w-0 flex-1 flex-col gap-1">
+  <span className="flex items-center justify-between gap-2">
+    <span className="font-semibold text-white">
+      Server 2
+    </span>
+    {serverType === "private" && (
+      <Check className="h-4 w-4 shrink-0 text-red-400" />
+    )}
+  </span>
+  <span className="block text-xs leading-relaxed text-gray-400">
+    Pengguna lebih sedikit untuk performa yang lebih stabil dan cepat.
+  </span>
+</span>
             </button>
           </div>
         </div>
