@@ -42,11 +42,7 @@ export default function PanelForm() {
   const [modalTitle, setModalTitle] = useState("")
   const [modalMessage, setModalMessage] = useState("")
   
-const SERVER_IMAGES = {
-  public: "https://i.ibb.co.com/jj25fnG/file-00000000efe48207beeabe00f1ee30c4.jpg",
-  private: "https://i.ibb.co.com/35jgPJQZ/IMG-20261205-032537.jpg",
-}
-  
+
   
   // Voucher states
   const [appliedVoucher, setAppliedVoucher] = useState<{
@@ -418,31 +414,25 @@ const SERVER_IMAGES = {
                   : "border-dark-300 bg-dark-500 hover:border-red-500/60 hover:bg-dark-400"
               }`}
             >            
-<span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
-  serverType === "public"
-    ? "border-red-500/40 bg-red-500/15 text-red-300"
-    : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"
-}`}>
-<img
-  src={SERVER_IMAGES.public}
-  alt="Veander"
-  className="h-12 w-12 shrink-0 rounded-lg object-cover"
-/>
-</span>
-<span className="flex min-w-0 flex-1 flex-col gap-1">
-  <span className="flex items-center justify-between gap-2">
-    <span className="font-semibold text-white">
-      Server Veander
-    </span>
-    {serverType === "public" && (
-      <Check className="h-4 w-4 shrink-0 text-red-400" />
-    )}
-  </span>
-  <span className="block text-xs leading-relaxed text-gray-400">
-    Pilihan tepat bagi Anda yang mengutamakan respons server lebih cepat dan pengalaman penggunaan yang lebih optimal. Dengan jumlah pengguna yang masih sedikit, penggunaan resource cenderung lebih longgar.
-  </span>
-</span>
-</button>
+            <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${serverType === "public" ? "border-red-500/40 bg-red-500/15 text-red-300" : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"}`}>
+            <img
+            src={appConfig.Server_Images.Public}
+            alt="Veander"
+            className="h-12 w-12 shrink-0 rounded-lg object-cover"
+            />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="flex items-center justify-between gap-2">
+            <span className="font-semibold text-white">Server Veander</span>
+            {serverType === "public" && (
+            <Check className="h-4 w-4 shrink-0 text-red-400" />
+            )}
+            </span>
+            <span className="block text-xs leading-relaxed text-gray-400">
+            VPS RAM 32GB | CPU 16 Core | Pengguna masih sedikit | Performa cenderung lebih cepat dan stabil | Harga sedikit lebih mahal.
+            </span>
+            </span>
+            </button>
 
             <button
               type="button"
@@ -460,30 +450,24 @@ const SERVER_IMAGES = {
                   : "border-dark-300 bg-dark-500 hover:border-red-500/60 hover:bg-dark-400"
               }`}
             >     
-<span className={`mb-0 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
-  serverType === "private"
-    ? "border-red-500/40 bg-red-500/15 text-red-300"
-    : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"
-}`}>
-<img
-  src={SERVER_IMAGES.private}
-  alt="TokoPanel"
-  className="h-12 w-12 shrink-0 rounded-lg object-cover"
-/>
-</span>
-<span className="flex min-w-0 flex-1 flex-col gap-1">
-  <span className="flex items-center justify-between gap-2">
-    <span className="font-semibold text-white">
-      Server TokoPanel
-    </span>
-    {serverType === "private" && (
-      <Check className="h-4 w-4 shrink-0 text-red-400" />
-    )}
-  </span>
-  <span className="block text-xs leading-relaxed text-gray-400">
-    Pilihan tepat bagi Anda yang mengutamakan harga terjangkau untuk menjalankan bot WhatsApp maupun berbagai kebutuhan lainnya. Cocok untuk pelanggan yang ingin menghemat biaya tanpa harus menggunakan server dengan harga lebih tinggi.
-  </span>
-</span>
+            <span className={`mb-0 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${serverType === "private"    ? "border-red-500/40 bg-red-500/15 text-red-300" : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"}`}>
+            <img
+              src={appConfig.Server_Images.Private}
+              alt="TokoPanel"
+              className="h-12 w-12 shrink-0 rounded-lg object-cover"
+              />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+              <span className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-white">Server TokoPanel</span>
+              {serverType === "private" && (
+              <Check className="h-4 w-4 shrink-0 text-red-400" />
+              )}
+              </span>
+              <span className="block text-xs leading-relaxed text-gray-400">
+              VPS RAM 64GB | CPU 16 Core | Pengguna sudah banyak | Performa menyesuaikan jumlah pengguna | Harga lebih murah dan ekonomis.
+              </span>
+              </span>
             </button>
           </div>
         </div>
