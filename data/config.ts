@@ -21,7 +21,7 @@ export const pterodactylConfig = {
   // Public Server Configuration
   public: {
     domain: "https://serverpanelprivate.tokopanel.store",
-    apiKey: process.env.PANEL_APIKEY_PRIVATE,
+    apiKey: process.env.PANEL_APIKEY_PUBLIC,
     nests: "5", 
     eggs: [  
       { id: 15, nama: "Node.js", harga: 0, catatan: "untuk menjalankan Bot WhatsApp dan Telegram  Node.js" },
@@ -79,5 +79,9 @@ dbName: "Congor",
     channelWa: "https://whatsapp.com/channel/0029VbBHzkt1t90Z4H55f638", // link ch wa
     channelTele: "https://t.me/TokoPanel_Testimonitrx", // link ch tele
     link: "https://lynk.id/scriptnya/page/script-bot-free",
-  }
+  },
+  Server_Images: {
+  Public: "https://i.ibb.co.com/jj25fnG/file-00000000efe48207beeabe00f1ee30c4.jpg",
+  Private: "https://i.ibb.co.com/35jgPJQZ/IMG-20261205-032537.jpg",
+}
 }
