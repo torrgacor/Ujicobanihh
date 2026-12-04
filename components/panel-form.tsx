@@ -414,24 +414,49 @@ export default function PanelForm() {
                   : "border-dark-300 bg-dark-500 hover:border-red-500/60 hover:bg-dark-400"
               }`}
             >            
-            <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${serverType === "public" ? "border-red-500/40 bg-red-500/15 text-red-300" : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"}`}>
-            <img
-            src={appConfig.Server_Images.Public}
-            alt="Veander"
-            className="h-12 w-12 shrink-0 rounded-lg object-cover"
-            />
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-1">
-            <span className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-white">Server Veander</span>
-            {serverType === "public" && (
-            <Check className="h-4 w-4 shrink-0 text-red-400" />
-            )}
-            </span>
-            <span className="block text-xs leading-relaxed text-gray-400">
-            VPS RAM 32GB | CPU 16 Core | Pengguna masih sedikit | Performa cenderung lebih cepat dan stabil | Harga sedikit lebih mahal.
-            </span>
-            </span>
+            
+<div className="flex flex-col gap-3 w-full">
+
+  {/* Logo dan nama server */}
+  <div className="flex items-center gap-3">
+    <img
+      src={appConfig.Server_Images.Public}
+      alt="Veander"
+      className="h-12 w-12 shrink-0 rounded-lg object-cover"
+    />
+
+    <span className="font-semibold text-white">
+      Server Veander
+    </span>
+
+    {serverType === "public" && (
+      <Check className="ml-auto h-4 w-4 shrink-0 text-red-400" />
+    )}
+  </div>
+
+  {/* Deskripsi */}
+  <p className="text-xs leading-relaxed text-gray-400">
+    Pengguna masih sedikit, sehingga performa
+    cenderung lebih cepat dan stabil.
+  </p>
+
+  {/* Informasi kapasitas */}
+  <div className="grid grid-cols-2 gap-2 text-xs">
+    <div>
+      <span className="text-gray-500">Kapasitas RAM</span>
+      <p className="font-semibold text-white">32GB</p>
+    </div>
+    <div>
+      <span className="text-gray-500">CPU</span>
+      <p className="font-semibold text-white">16 Core</p>
+    </div>
+    <div className="col-span-2">
+      <span className="text-gray-500">Jumlah pengguna</span>
+      <p className="font-semibold text-white">Masih sedikit</p>
+    </div>
+  </div>
+
+</div>
             </button>
 
             <button
@@ -450,24 +475,50 @@ export default function PanelForm() {
                   : "border-dark-300 bg-dark-500 hover:border-red-500/60 hover:bg-dark-400"
               }`}
             >     
-            <span className={`mb-0 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${serverType === "private"    ? "border-red-500/40 bg-red-500/15 text-red-300" : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"}`}>
-            <img
-              src={appConfig.Server_Images.Private}
-              alt="TokoPanel"
-              className="h-12 w-12 shrink-0 rounded-lg object-cover"
-              />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-white">Server TokoPanel</span>
-              {serverType === "private" && (
-              <Check className="h-4 w-4 shrink-0 text-red-400" />
-              )}
-              </span>
-              <span className="block text-xs leading-relaxed text-gray-400">
-              VPS RAM 64GB | CPU 16 Core | Pengguna sudah banyak | Performa menyesuaikan jumlah pengguna | Harga lebih murah dan ekonomis.
-              </span>
-              </span>
+            
+<div className="flex flex-col gap-3 w-full">
+
+  {/* Logo dan nama server */}
+  <div className="flex items-center gap-3">
+    <img
+      src={appConfig.Server_Images.Private}
+      alt="TokoPanel"
+      className="h-12 w-12 shrink-0 rounded-lg object-cover"
+    />
+
+    <span className="font-semibold text-white">
+      Server TokoPanel
+    </span>
+
+    {serverType === "private" && (
+      <Check className="ml-auto h-4 w-4 shrink-0 text-red-400" />
+    )}
+  </div>
+
+  {/* Deskripsi */}
+  <p className="text-xs leading-relaxed text-gray-400">
+    Pengguna sudah banyak, performa menyesuaikan
+    jumlah pengguna yang aktif.
+  </p>
+
+  {/* Informasi kapasitas */}
+  <div className="grid grid-cols-2 gap-2 text-xs">
+    <div>
+      <span className="text-gray-500">Kapasitas RAM</span>
+      <p className="font-semibold text-white">64GB</p>
+    </div>
+    <div>
+      <span className="text-gray-500">CPU</span>
+      <p className="font-semibold text-white">16 Core</p>
+    </div>
+    <div className="col-span-2">
+      <span className="text-gray-500">Jumlah pengguna</span>
+      <p className="font-semibold text-white">Sudah banyak</p>
+    </div>
+  </div>
+
+</div>
+
             </button>
           </div>
         </div>
