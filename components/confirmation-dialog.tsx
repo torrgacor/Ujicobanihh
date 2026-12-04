@@ -93,7 +93,7 @@ export function ConfirmationDialog({
             <h3 className="font-medium text-white mb-2">Detail Paket</h3>
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div className="text-gray-400">Tipe Server:</div>
-              <div className="font-medium text-white">{serverType === "private" ? "Private" : "Public"}</div>
+              <div className="font-medium text-white">{serverType === "private" ? "Server 2" : "Server 1"}</div>
               <div className="text-gray-400">Akses Panel:</div>
               <div className="font-medium text-white">{accessType === "regular" ? "Akses Biasa" : "Akses Admin"}</div>
               <div className="text-gray-400">RAM:</div>

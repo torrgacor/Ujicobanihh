@@ -390,95 +390,79 @@ export default function PanelForm() {
             />
           </div>
         </div>
-            <p className="text-xs text-gray-400 mt-2">Kami Menggunakan Server <span className="font-medium text-white">Private</span> dan <span className="font-medium text-white">Resmi di Indonesia</span> Untuk Menjamin Stabilitas Serta Daya Tahan Yang Lebih Baik. Keamanan Server Juga Terjamin Karena <span className="font-medium text-white">Akses Admin Server Hanya Dipegang Oleh 1 Orang</span> (Pemilik Server).</p>
         <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <Label className="text-base font-medium flex items-center gap-2">
-              <Package className="w-4 h-4 text-red-500" />
-              Pilih Paket
-            </Label>
-            
-            <div className="flex items-center gap-2">
-              {/*<button
-    type="button"
-    aria-pressed={serverType === "public"}
-    onClick={() => {
-      const next = "public";
-      setServerType(next);
+          <Label className="text-base font-medium flex items-center gap-2">
+            <Package className="w-4 h-4 text-red-500" />
+            Pilih Server
+          </Label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              aria-pressed={serverType === "public"}
+              onClick={() => {
+                setServerType("public")
+                setAccessType("regular")
+                if (!plans.find((plan) => plan.type === "public" && plan.access === "regular" && plan.id === selectedPlan)) {
+                  setSelectedPlan("")
+                }
+              }}
+              className={`group relative rounded-xl border p-4 text-left transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 ${
+                serverType === "public"
+                  ? "border-red-500 bg-gradient-to-br from-red-500/20 to-red-950/30 shadow-lg shadow-red-950/30"
+                  : "border-dark-300 bg-dark-500 hover:border-red-500/60 hover:bg-dark-400"
+              }`}
+            >
+              <span className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border ${
+                serverType === "public" ? "border-red-500/40 bg-red-500/15 text-red-300" : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"
+              }`}>
+                <Globe className="h-5 w-5" />
+              </span>
+              <span className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-white">Server 1</span>
+                {serverType === "public" && <Check className="h-4 w-4 text-red-400" />}
+              </span>
+              <span className="mt-1 block text-xs leading-relaxed text-gray-400">
+                Pilihan lebih hemat dengan resource bersama. Performa menyesuaikan jumlah pengguna.
+              </span>
+            </button>
 
-      if (
-        plans.find(
-          (p) =>
-            p.type === next &&
-            p.access === accessType &&
-            p.id === selectedPlan
-        )
-      ) {
-        setSelectedPlan("");
-      }
-    }}
-    className={`px-3 py-1 rounded-md text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-red-500 ${
-      serverType === "public"
-        ? "bg-red-600 text-white"
-        : "bg-dark-500 text-gray-300"
-    }`}
-  >
-    <span className="inline-flex items-center gap-1.5">
-      <Globe
-        className="w-4 h-4"
-        strokeWidth={2}
-      />
-      <span>Public Node</span>
-    </span>
-  </button>*/}
-  
-  <button
-    type="button"
-    aria-pressed={serverType === "private"}
-    onClick={() => {
-      const next = "private";
-      setServerType(next);
-      setAccessType("regular");
-
-      if (
-        plans.find(
-          (p) =>
-            p.type === next &&
-            p.access === "regular" &&
-            p.id === selectedPlan
-        )
-      ) {
-        setSelectedPlan("");
-      }
-    }}
-    className={`px-3 py-1 rounded-md text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-red-500 ${
-      serverType === "private"
-        ? "bg-red-600 text-white"
-        : "bg-dark-500 text-gray-300"
-    }`}
-  >
-    <span className="inline-flex items-center gap-1.5">
-      <Lock
-        className="w-4 h-4"
-        strokeWidth={2}
-      />
-      <span>Private Node</span>
-    </span>
-  </button>
-</div>
+            <button
+              type="button"
+              aria-pressed={serverType === "private"}
+              onClick={() => {
+                setServerType("private")
+                setAccessType("regular")
+                if (!plans.find((plan) => plan.type === "private" && plan.access === "regular" && plan.id === selectedPlan)) {
+                  setSelectedPlan("")
+                }
+              }}
+              className={`group relative rounded-xl border p-4 text-left transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 ${
+                serverType === "private"
+                  ? "border-red-500 bg-gradient-to-br from-red-500/20 to-red-950/30 shadow-lg shadow-red-950/30"
+                  : "border-dark-300 bg-dark-500 hover:border-red-500/60 hover:bg-dark-400"
+              }`}
+            >
+              <span className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border ${
+                serverType === "private" ? "border-red-500/40 bg-red-500/15 text-red-300" : "border-dark-300 bg-dark-400 text-gray-400 group-hover:text-red-300"
+              }`}>
+                <Lock className="h-5 w-5" />
+              </span>
+              <span className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-white">Server 2</span>
+                {serverType === "private" && <Check className="h-4 w-4 text-red-400" />}
+              </span>
+              <span className="mt-1 block text-xs leading-relaxed text-gray-400">
+                Pengguna lebih sedikit untuk performa yang lebih stabil dan cepat.
+              </span>
+            </button>
           </div>
-          <p className="text-xs text-gray-400 mt-2 flex items-center gap-1.5">
-            <span className="font-medium text-white inline-flex items-center gap-1">
-              <Globe className="w-4 h-4 text-white-500" /> Public Node
-            </span> 
-            (Pengguna Lebih Banyak, Performa Menyesuaikan)
-          </p>
-          <p className="text-xs text-gray-400 mt-2 flex items-center gap-1.5">
-            <span className="font-medium text-white inline-flex items-center gap-1">
-              <Lock className="w-4 h-4 text-white-500" /> Private Node
-            </span> 
-            (Pengguna Lebih Sedikit, Performa Jadi Lebih Cepat)
-          </p>
+        </div>
+
+        <div className="space-y-3">
+          <Label className="text-base font-medium flex items-center gap-2">
+            <Package className="w-4 h-4 text-red-500" />
+            Pilih Paket
+          </Label>
           
           {/*{serverType === "public" && (
             <>
@@ -602,7 +586,7 @@ export default function PanelForm() {
                           <span>{plan.name}</span>
                           <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                             plan.type === "private" ? "bg-red-600 text-white" : "bg-red-600 text-white"
-                          }`}>{plan.type === "private" ? "PRIVATE" : "PUBLIC"}</span>
+                          }`}>{plan.type === "private" ? "SERVER 2" : "SERVER 1"}</span>
                         </h3>
                       </div>
                       <div className="text-red-400 font-bold mb-2">{formatRupiah(plan.price)}</div>

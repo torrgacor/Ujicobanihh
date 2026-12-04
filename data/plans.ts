@@ -2,7 +2,7 @@ export type PlanAccess = "regular" | "admin"
  
 export interface Plan {
   id: string
-  type: "public" | "public"
+  type: "public" | "private"
   access: PlanAccess
   name: string
   memory: number
