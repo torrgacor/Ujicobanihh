@@ -43,8 +43,8 @@ export default function PanelForm() {
   const [modalMessage, setModalMessage] = useState("")
   
 const SERVER_IMAGES = {
-  public: "https://files.catbox.moe/d9m6jh.jpg",
-  private: "https://files.catbox.moe/pns3d8.jpg",
+  public: "https://i.ibb.co.com/jj25fnG/file-00000000efe48207beeabe00f1ee30c4.jpg",
+  private: "https://i.ibb.co.com/35jgPJQZ/IMG-20261205-032537.jpg",
 }
   
   
