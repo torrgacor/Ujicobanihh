@@ -616,7 +616,7 @@ const SERVER_IMAGES = {
                           <span>{plan.name}</span>
                           <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                             plan.type === "private" ? "bg-red-600 text-white" : "bg-red-600 text-white"
-                          }`}>{plan.type === "private" ? "SERVER 2" : "SERVER 1"}</span>
+                          }`}>{plan.type === "private" ? "TokoPanel" : "Veander"}</span>
                         </h3>
                       </div>
                       <div className="text-red-400 font-bold mb-2">{formatRupiah(plan.price)}</div>
