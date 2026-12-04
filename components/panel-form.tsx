@@ -425,25 +425,24 @@ const SERVER_IMAGES = {
 }`}>
 <img
   src={SERVER_IMAGES.public}
-  alt="Server 1"
+  alt="Veander"
   className="h-12 w-12 shrink-0 rounded-lg object-cover"
 />
 </span>
 <span className="flex min-w-0 flex-1 flex-col gap-1">
   <span className="flex items-center justify-between gap-2">
     <span className="font-semibold text-white">
-      Server 1
+      Server Veander
     </span>
     {serverType === "public" && (
       <Check className="h-4 w-4 shrink-0 text-red-400" />
     )}
   </span>
   <span className="block text-xs leading-relaxed text-gray-400">
-    Pilihan lebih hemat dengan resource bersama.
-    Performa menyesuaikan jumlah pengguna.
+    Pilihan tepat bagi Anda yang mengutamakan respons server lebih cepat dan pengalaman penggunaan yang lebih optimal. Dengan jumlah pengguna yang masih sedikit, penggunaan resource cenderung lebih longgar.
   </span>
 </span>
-            </button>
+</button>
 
             <button
               type="button"
@@ -468,21 +467,21 @@ const SERVER_IMAGES = {
 }`}>
 <img
   src={SERVER_IMAGES.private}
-  alt="Server 2"
+  alt="TokoPanel"
   className="h-12 w-12 shrink-0 rounded-lg object-cover"
 />
 </span>
 <span className="flex min-w-0 flex-1 flex-col gap-1">
   <span className="flex items-center justify-between gap-2">
     <span className="font-semibold text-white">
-      Server 2
+      Server TokoPanel
     </span>
     {serverType === "private" && (
       <Check className="h-4 w-4 shrink-0 text-red-400" />
     )}
   </span>
   <span className="block text-xs leading-relaxed text-gray-400">
-    Pengguna lebih sedikit untuk performa yang lebih stabil dan cepat.
+    Pilihan tepat bagi Anda yang mengutamakan harga terjangkau untuk menjalankan bot WhatsApp maupun berbagai kebutuhan lainnya. Cocok untuk pelanggan yang ingin menghemat biaya tanpa harus menggunakan server dengan harga lebih tinggi.
   </span>
 </span>
             </button>
