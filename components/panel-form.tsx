@@ -319,7 +319,7 @@ export default function PanelForm() {
                 className="w-full h-11 bg-red-500/10 hover:bg-red-500/20 text-white-400 border border-red-500/30 hover:border-red-500/50 font-medium flex items-center justify-center gap-2 rounded-lg transition-all duration-200"
               >
                 <Rocket className="w-4 h-4 text-white-400" />
-                INFORMASI SERVER PANEL
+                SALURAN SERVER PANEL
               </Button>
             </a>
             <a 
@@ -398,7 +398,7 @@ export default function PanelForm() {
             Pilih Server
           </Label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button
+            {/*<button
               type="button"
               aria-pressed={serverType === "public"}
               onClick={() => {
@@ -417,7 +417,6 @@ export default function PanelForm() {
             
 <div className="flex flex-col gap-3 w-full">
 
-  {/* Logo dan nama server */}
   <div className="flex items-center gap-3">
     <img
       src={appConfig.Server_Images.Public}
@@ -434,30 +433,32 @@ export default function PanelForm() {
     )}
   </div>
 
-  {/* Deskripsi */}
   <p className="text-xs leading-relaxed text-gray-400">
     Pengguna masih sedikit, sehingga performa
     cenderung lebih cepat dan stabil.
   </p>
 
-  {/* Informasi kapasitas */}
   <div className="grid grid-cols-2 gap-2 text-xs">
     <div>
-      <span className="text-gray-500">Kapasitas RAM</span>
+      <span className="text-gray-500">RAM</span>
       <p className="font-semibold text-white">32GB</p>
     </div>
     <div>
       <span className="text-gray-500">CPU</span>
       <p className="font-semibold text-white">16 Core</p>
     </div>
+    <div>
+      <span className="text-gray-500">Storage</span>
+      <p className="font-semibold text-white">200GB</p>
+    </div>
     <div className="col-span-2">
       <span className="text-gray-500">Jumlah pengguna</span>
-      <p className="font-semibold text-white">Masih sedikit</p>
+      <p className="font-semibold text-white">Masih Sedikit</p>
     </div>
   </div>
 
 </div>
-            </button>
+            </button>*/}
 
             <button
               type="button"
@@ -478,7 +479,6 @@ export default function PanelForm() {
             
 <div className="flex flex-col gap-3 w-full">
 
-  {/* Logo dan nama server */}
   <div className="flex items-center gap-3">
     <img
       src={appConfig.Server_Images.Private}
@@ -495,25 +495,27 @@ export default function PanelForm() {
     )}
   </div>
 
-  {/* Deskripsi */}
   <p className="text-xs leading-relaxed text-gray-400">
     Pengguna sudah banyak, performa menyesuaikan
     jumlah pengguna yang aktif.
   </p>
 
-  {/* Informasi kapasitas */}
   <div className="grid grid-cols-2 gap-2 text-xs">
     <div>
-      <span className="text-gray-500">Kapasitas RAM</span>
+      <span className="text-gray-500">RAM</span>
       <p className="font-semibold text-white">64GB</p>
     </div>
     <div>
       <span className="text-gray-500">CPU</span>
       <p className="font-semibold text-white">16 Core</p>
     </div>
+    <div>
+      <span className="text-gray-500">Storage</span>
+      <p className="font-semibold text-white">500GB</p>
+    </div>
     <div className="col-span-2">
       <span className="text-gray-500">Jumlah pengguna</span>
-      <p className="font-semibold text-white">Sudah banyak</p>
+      <p className="font-semibold text-white">Sudah Banyak</p>
     </div>
   </div>
 
