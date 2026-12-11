@@ -388,7 +388,7 @@ button,a[role="button"]{cursor:pointer}
     <p class="mt-3 text-muted-foreground">
      Harga panel yang telah kami sediakan sangat terjangkau dengan kualitas server yang stabil.
     </p>
-    <div class="mt-10 grid grid-cols-3 gap-3 sm:gap-5">
+    <div id="panel-plans" class="mt-10 grid grid-cols-3 gap-3 sm:gap-5">
      <div class="relative rounded-3xl border p-7 shadow-lg" style="border-color: rgb(239, 68, 68); background-color: rgba(239, 68, 68, 0.063);">
       <span class="absolute -top-3 left-7 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider" style="background-color: rgb(239, 68, 68); color: rgb(243, 244, 246);">
        Terlaris
@@ -950,39 +950,40 @@ button,a[role="button"]{cursor:pointer}
     <button class="ks-filter" data-category="scriptweb" type="button">Script Website</button>
     <button class="ks-filter" data-category="scriptlainnya" type="button">Script Lainnya</button>
   </div>
-  <div id="ks-products" class="ks-products-grid mt-8">
-  
-<article class="ks-card" data-category="scriptbot" data-name="anya md bot whatsapp multi device">
-  <div class="ks-card-head">
-    <span class="ks-logo">
-      <!-- Ganti URL di bawah dengan URL logo/image script Anya-MD -->
-      <img src="https://placehold.co/96x96/1f2937/fca5a5?text=ANYA" alt="Logo Anya-MD" loading="lazy">
-    </span>
-    <div class="min-w-0"><h3 class="text-xl font-bold">Anya-MD Bot</h3><span class="ks-tag inline-block mt-1">Script Bot</span></div>
-  </div>
-  <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Script bot WhatsApp multi-device untuk kebutuhan bot serbaguna.</p>
-  <ul class="my-5 space-y-2 text-sm text-muted-foreground"><li>✓ Fitur modular</li><li>✓ Panduan instalasi</li><li>✓ Detail versi dikonfirmasi saat pemesanan</li></ul>
-  <div class="mb-4"><span class="ks-price">Rp25.000</span></div>
-  <a class="ks-order" href="https://www.tokopanel.store" data-product="Script Bot">ORDER SEKARANG</a>
-</article>
-    
-    
-  </div>
+  <div id="ks-products" class="ks-products-grid mt-8"></div>
   <p id="ks-empty" class="mt-8 hidden text-center text-sm text-muted-foreground">Produk tidak ditemukan. Coba kata kunci lain.</p>
-  <p class="mt-6 text-xs leading-relaxed text-muted-foreground">Catatan: nama produk, harga, dan fitur di atas adalah contoh katalog.</p>
+  <p class="mt-6 text-xs leading-relaxed text-muted-foreground">Nama produk, harga, dan fitur ditampilkan sesuai katalog yang tersedia.</p>
 </section>
 <script id="katalog-sc-script">
 (() => {
-  // Ganti dengan nomor WhatsApp admin format internasional tanpa tanda +, contoh: 62812xxxxxxx
-  const nomorAdmin = 'GANTI_DENGAN_NOMOR_WA';
   const search = document.getElementById('ks-search');
-  const cards = [...document.querySelectorAll('#ks-products .ks-card')];
   const filters = [...document.querySelectorAll('#katalog-sc .ks-filter')];
   const empty = document.getElementById('ks-empty');
+  const products = document.getElementById('ks-products');
+  const panelPlans = document.getElementById('panel-plans');
   let category = 'semua';
+
+  const escapeHtml = value => String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+
+  const formatResource = value => value === 0
+    ? 'Unlimited'
+    : `${value.toLocaleString('id-ID')} MB`;
+
+  const categoryLabels = {
+    scriptbot: 'Script Bot',
+    scriptweb: 'Script Website',
+    scriptlainnya: 'Script Lainnya'
+  };
+
   function render() {
     const keyword = search.value.trim().toLowerCase();
     let count = 0;
+    const cards = [...products.querySelectorAll('.ks-card')];
     cards.forEach(card => {
       const visible = (category === 'semua' || card.dataset.category === category) && card.dataset.name.includes(keyword);
       card.hidden = !visible;
@@ -996,16 +997,83 @@ button,a[role="button"]{cursor:pointer}
     render();
   }));
   search.addEventListener('input', render);
-  document.querySelectorAll('#katalog-sc .ks-order').forEach(link => link.addEventListener('click', event => {
-    event.preventDefault();
-    if (nomorAdmin === 'GANTI_DENGAN_NOMOR_WA') {
-      alert('Atur nomor WhatsApp admin pada variabel nomorAdmin di script katalog terlebih dahulu.');
-      return;
-    }
-    const message = `Halo admin, saya ingin pesan ${link.dataset.product}. Mohon info detail produk dan cara pembayarannya.`;
-    window.open(`https://wa.me/${nomorAdmin}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-  }));
-  render();
+
+  fetch('/api/download/paket')
+    .then(response => {
+      if (!response.ok) throw new Error(`Gagal mengambil katalog (${response.status})`);
+      return response.json();
+    })
+    .then(data => {
+      if (!Array.isArray(data.plans) || !Array.isArray(data.scripts)) {
+        throw new Error('Format katalog tidak valid');
+      }
+
+      panelPlans.innerHTML = data.plans.map((plan, index) => {
+        const featured = index === 0;
+        const cardClass = featured
+          ? 'relative rounded-3xl border p-7 shadow-lg'
+          : 'rounded-3xl border border-border bg-surface p-7';
+        const cardStyle = featured
+          ? 'border-color: rgb(239, 68, 68); background-color: rgba(239, 68, 68, 0.063);'
+          : '';
+        const badge = featured
+          ? '<span class="absolute -top-3 left-7 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider" style="background-color: rgb(239, 68, 68); color: rgb(243, 244, 246);">Terlaris</span>'
+          : '';
+        const buttonClass = featured
+          ? 'mt-7 block rounded-full py-3 text-center text-sm font-semibold'
+          : 'mt-7 block rounded-full border py-3 text-center text-sm font-semibold transition-colors hover:bg-secondary';
+        const buttonStyle = featured
+          ? 'background-color: rgb(239, 68, 68); color: rgb(243, 244, 246);'
+          : 'border-color: rgb(239, 68, 68); color: rgb(243, 244, 246);';
+
+        return `
+          <div class="${cardClass}" style="${cardStyle}">
+            ${badge}
+            <h3 class="text-lg font-semibold">${escapeHtml(plan.name)}</h3>
+            <p class="mt-3">
+              <span class="font-display text-3xl font-bold">Rp${plan.price.toLocaleString('id-ID')}</span>
+              <span class="text-sm text-muted-foreground">/bulan</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-sm">
+              <li class="flex items-start gap-2 text-muted-foreground"><span style="color: rgb(239, 68, 68);">✓</span><span>RAM: ${formatResource(plan.memory)}</span></li>
+              <li class="flex items-start gap-2 text-muted-foreground"><span style="color: rgb(239, 68, 68);">✓</span><span>Disk: ${formatResource(plan.disk)}</span></li>
+              <li class="flex items-start gap-2 text-muted-foreground"><span style="color: rgb(239, 68, 68);">✓</span><span>CPU: ${plan.cpu === 0 ? 'Unlimited' : `${plan.cpu}%`}</span></li>
+            </ul>
+            <a class="${buttonClass}" href="https://www.tokopanel.store/" style="${buttonStyle}">BELI SEKARANG</a>
+          </div>`;
+      }).join('');
+
+      products.innerHTML = data.scripts.map(script => {
+        const categoryLabel = categoryLabels[script.category] || script.category;
+        const searchName = `${script.keyword} ${script.name}`.toLowerCase();
+        const features = script.features.map(feature => `<li>${escapeHtml(feature)}</li>`).join('');
+
+        return `
+          <article class="ks-card" data-category="${escapeHtml(script.category)}" data-name="${escapeHtml(searchName)}">
+            <div class="ks-card-head">
+              <span class="ks-logo">
+                <img src="${escapeHtml(script.urllogo)}" alt="Logo ${escapeHtml(script.name)}" loading="lazy">
+              </span>
+              <div class="min-w-0">
+                <h3 class="text-xl font-bold">${escapeHtml(script.name)}</h3>
+                <span class="ks-tag inline-block mt-1">${escapeHtml(categoryLabel)}</span>
+              </div>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">${escapeHtml(script.deskripsi)}</p>
+            <ul class="my-5 space-y-2 text-sm text-muted-foreground">${features}</ul>
+            <div class="mb-4"><span class="ks-price">Rp${escapeHtml(script.price)}</span></div>
+            <a class="ks-order" href="${escapeHtml(script.linkcheckout)}" target="_blank" rel="noopener noreferrer" data-product="${escapeHtml(script.name)}">ORDER SEKARANG</a>
+          </article>`;
+      }).join('');
+
+      render();
+    })
+    .catch(error => {
+      console.error(error);
+      panelPlans.innerHTML = '<p class="text-sm text-muted-foreground">Paket panel gagal dimuat.</p>';
+      empty.textContent = 'Katalog script gagal dimuat.';
+      empty.classList.remove('hidden');
+    });
 })();
 </script>
 

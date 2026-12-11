@@ -160,6 +160,7 @@ export const plans: Plan[] = [
     price: 15000,
     durationDays: 30,
   },
+  {
     name: "PANEL BOT UNLIMITED",
     memory: 0,
     disk: 0,
